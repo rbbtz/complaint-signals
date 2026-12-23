@@ -3,39 +3,48 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Complaint signals</title>
+<title>Complaint Signals</title>
 <meta name="description" content="Finds which payment app complaints are growing, and whether the growth comes from many companies or one.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23fff'/%3E%3Crect x='4' y='18' width='10' height='10' fill='%23111'/%3E%3Crect x='17' y='4' width='11' height='24' fill='%23e4002b'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100,400;100,600;112,800&display=swap">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23eef0f0'/%3E%3Cpath d='M4 25L28 6V25z' fill='%23e6007e'/%3E%3Cpath d='M4 25L28 20V25z' fill='%2316104a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Besley:wght@500;800&family=Libre+Franklin:wght@400;600;700&display=swap">
 <link rel="stylesheet" href="src/style.css">
 </head>
 <body>
 <header>
-  <p class="name">Complaint signals</p>
-  <h1 id="headline"></h1>
-  <div class="hero" id="hero" role="img"></div>
-  <p class="sub" id="sub"></p>
+  <p class="name">Complaint Signals</p>
+  <p id="count"></p>
 </header>
 <main>
-  <section>
-    <h2>Which problems are really growing</h2>
-    <div class="pick">
-      <label>Product <select id="product"></select></label>
-      <label>Three months ending <select id="month"></select></label>
-      <label>Sort by <select id="sort"><option value="now">Most complaints</option><option value="rest">Growth without the top company</option><option value="all">Growth overall</option><option value="money">Least often paid back</option></select></label>
-    </div>
-    <p class="key"><span><i class="k all"></i>Change from a year earlier</span><span><i class="k rest"></i>Same, without the one company that moved most</span></p>
-    <div id="rows"></div>
-    <p class="small" id="hidden"></p>
-  </section>
-  <section id="detail">
+  <h1 id="headline" aria-live="polite"></h1>
+  <div class="front">
+    <section class="plate" aria-label="The rise, with and without one company">
+      <svg id="wedge" role="img"></svg>
+      <p class="press"><button type="button" id="lift" aria-pressed="false">Take out the one company</button></p>
+      <p id="dtext"></p>
+    </section>
+    <section class="index">
+      <h2>Every problem, compared</h2>
+      <div class="pick">
+        <label>Product <select id="product"></select></label>
+        <label>Three months ending <select id="month"></select></label>
+        <label>Sort by <select id="sort"><option value="now">Most complaints</option><option value="rest">Growth without the top company</option><option value="all">Growth overall</option><option value="money">Least often paid back</option></select></label>
+      </div>
+      <div id="rows"></div>
+      <p class="small" id="hidden"></p>
+    </section>
+  </div>
+  <section class="months">
     <h2 id="dtitle"></h2>
-    <p id="dtext"></p>
     <div class="chart"><svg id="chart" role="img"></svg></div>
-    <p class="small plain">Each bar is a month. Red is the period shown and dark gray is a year earlier. <span id="cut"></span></p>
+    <p class="small">Each bar is a month. The darkest bars are the period shown. The middle gray bars are the same months a year earlier. <span id="cut"></span></p>
+  </section>
+  <section class="read">
+    <h2>How to read the ink</h2>
+    <p>Pink is the change across all companies. Blue is the same change without the company that moved most. Printed over each other they turn dark. Where the pink shows alone, that part of the rise belongs to one company.</p>
   </section>
   <footer>
-    <p>Source: the <a href="https://www.consumerfinance.gov/data-research/consumer-complaints/">CFPB Consumer Complaint Database</a>. <span id="count"></span> The CFPB publishes complaints after a company responds or after 15 days, so the newest weeks fill in later.</p>
+    <p>Source: the <a href="https://www.consumerfinance.gov/data-research/consumer-complaints/">CFPB Consumer Complaint Database</a>. The CFPB publishes complaints after a company responds or after 15 days, so the newest weeks fill in later.</p>
     <p>Complaints are not verified and are not a sample of all customers. A bigger company gets more of them. That is why this page never ranks companies.</p>
     <p>An independent portfolio project by <a href="https://github.com/rbbtz">Rob Betz</a>.</p>
   </footer>

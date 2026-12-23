@@ -4,7 +4,7 @@
 
 **[Open the live demo](https://rbbtz.github.io/complaint-signals/)**
 
-![Two pairs of bars. With every company, complaints went from 833 to 1,264. Without one company, from 460 to 471.](docs/screenshot.png)
+![A large pink wedge rising 52 percent with a thin dark wedge of 2 percent under it, beside every other problem](docs/screenshot.png)
 
 The data is real. It comes from the [CFPB Consumer Complaint Database](https://www.consumerfinance.gov/data-research/consumer-complaints/).
 
@@ -59,6 +59,10 @@ A rise counts as shared when at least half of the growth rate survives without t
 - **The page does not name or rank companies.** A bigger company gets more complaints, and the file has no customer counts to correct for that. A ranking would look like evidence and mislead.
 - **Removing the top company always lowers a rise.** I picked it because it moved most. The question is how much is left, not whether it drops.
 - **One company is removed, not two.** When two firms move together, the verdict can still say the rise is shared.
+
+## Why it looks this way
+
+The page is printed like a newspaper with two inks. Pink is the change across every company. Blue is the change without the company that moved most. Where they overlap they turn dark, so pink standing alone is the part of the rise that belongs to one company. A button takes that company out and the wedge falls.
 
 ## Limits
 
