@@ -1,41 +1,37 @@
-:root { --ink: #101010; --soft: #5b5b5b; --line: #d9d9d9; --red: #e4002b; --grey: #b4b4b4; color-scheme: light; }
+/* A newspaper printed with two inks. Where pink and blue overlap they make the dark one,
+   so a rise that belongs to one company shows up as pink with nothing under it. */
+:root { --paper: #eceeed; --ink: #16104a; --soft: #56537a; --pink: #e6007e; --blue: #00a0dc; --rule: #c3c5d2; color-scheme: light; }
 * { box-sizing: border-box; min-width: 0; }
-body { margin: 0; background: #fff; color: var(--ink); font: 400 17px/1.5 Archivo, system-ui, sans-serif; overflow-x: clip; }
-h1, h2, h3, p { margin: 0; }
-h1, h2, .big { font-weight: 800; font-stretch: 112%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 17px/1.5 "Libre Franklin", system-ui, sans-serif; overflow-x: clip; }
+h1, h2, p { margin: 0; }
+h1, h2, .name { font-family: Besley, Georgia, serif; font-weight: 800; }
 a { color: inherit; }
 button, select { font: inherit; color: inherit; }
-:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
-header, main { max-width: 1160px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 40px); }
-header { border-top: 14px solid var(--red); padding-top: 18px; }
-.name { font-weight: 600; }
-h1 { font-size: clamp(31px, 5.3vw, 58px); line-height: 1.03; letter-spacing: -.02em; margin: 30px 0 28px; max-width: 20ch; text-wrap: balance; }
-.hero { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
-.hero > div { display: flex; align-items: flex-end; gap: 4px; height: clamp(190px, 27vw, 300px); }
-.hero span { flex: 1; color: #fff; padding: 10px 12px; line-height: 1.2; font-size: 15px; display: flex; flex-direction: column; justify-content: flex-end; }
-.hero span b { font-size: clamp(22px, 3.4vw, 38px); font-weight: 800; font-stretch: 112%; line-height: 1; }
-.hero .then { background: #767676; } .hero .now { background: var(--red); } .hero .rest .now { background: var(--ink); }
-.hero p { font-weight: 600; padding-top: 8px; grid-row: 2; line-height: 1.3; }
-.sub { margin-top: 18px; max-width: 66ch; color: var(--soft); }
-section { border-top: 4px solid var(--ink); margin-top: 44px; padding-top: 16px; }
-h2 { font-size: clamp(24px, 3vw, 32px); line-height: 1.1; letter-spacing: -.01em; }
-.pick { display: flex; flex-wrap: wrap; gap: 14px; margin: 18px 0; }
-.pick label { flex: 1 1 210px; max-width: 340px; display: grid; gap: 4px; font-size: 14px; color: var(--soft); }
-select { min-height: 46px; border: 1px solid var(--ink); background: #fff; border-radius: 0; padding: 0 10px; color: var(--ink); width: 100%; font-weight: 600; }
-.key { display: flex; flex-wrap: wrap; gap: 4px 22px; font-size: 14px; color: var(--soft); margin-bottom: 8px; }
-.k { display: inline-block; width: 20px; height: 11px; margin-right: 7px; } .k.all { background: var(--red); } .k.rest { background: var(--ink); }
-.item { display: grid; grid-template-columns: 1.15fr 1.5fr 9.5em; gap: 6px 28px; width: 100%; text-align: left; background: none; border: 0; border-top: 1px solid var(--line); padding: 16px 0; cursor: pointer; align-items: center; }
-.item:hover { background: #f5f5f5; } .item[aria-pressed=true] { box-shadow: inset 6px 0 var(--red); padding-left: 18px; }
-.item strong { display: block; line-height: 1.25; font-weight: 600; } .item small { font-size: 14px; color: var(--soft); display: block; margin-top: 3px; }
-.bars { display: grid; gap: 4px; } .bars > span { display: grid; grid-template-columns: 1fr 5.2em; align-items: center; gap: 10px; }
-.bars i { display: block; height: 15px; background: var(--red); min-width: 2px; } .bars .rest i { background: var(--ink); } .bars i.down { background: var(--grey); }
-.bars b { font-variant-numeric: tabular-nums; font-weight: 600; text-align: right; }
-.v { font-weight: 600; font-size: 15px; } .v.single { color: var(--red); }
-.small, footer { font-size: 14px; color: var(--soft); } .small { border-top: 1px solid var(--line); padding-top: 12px; }
-#dtext { margin-top: 10px; max-width: 68ch; }
-.chart { margin-top: 18px; } svg { display: block; width: 100%; height: 264px; overflow: visible; }
-svg text { font-size: 13px; fill: var(--soft); }
-footer { margin-top: 44px; border-top: 1px solid var(--ink); padding: 16px 0 44px; } footer p { max-width: 84ch; margin-bottom: 8px; }
-@media (max-width: 760px) { .item { grid-template-columns: 1fr; } .hero span { padding: 8px; font-size: 13px; } }
-.v small { font-weight: 400; }
-.plain { border: 0; padding-top: 4px; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid var(--pink); outline-offset: 2px; }
+header, main { max-width: 1320px; margin: 0 auto; padding-inline: clamp(16px, 3.4vw, 48px); }
+header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px 30px; padding-top: 16px; }
+.name { font-size: 22px; } #count { font-size: 14px; color: var(--soft); }
+h1 { font-size: clamp(32px, 5vw, 68px); line-height: 1.02; letter-spacing: -.022em; border-top: 2px solid var(--ink); margin-top: 10px; padding: clamp(18px, 2.4vw, 32px) 0 clamp(20px, 2.6vw, 36px); max-width: none; text-wrap: balance; }
+h2 { font-size: 23px; line-height: 1.2; letter-spacing: -.01em; }
+.front { display: grid; grid-template-columns: 1.3fr 1fr; gap: 0 28px; border-top: 1px solid var(--ink); }
+.plate { padding: 18px 28px 0 0; border-right: 1px solid var(--rule); }
+.index { padding-top: 18px; }
+#wedge { display: block; width: 100%; height: clamp(300px, 36vw, 470px); overflow: visible; isolation: isolate; }
+svg text { font: 400 14px "Libre Franklin", sans-serif; fill: var(--ink); } #wedge .big { font: 800 clamp(30px, 3.6vw, 48px) Besley, Georgia, serif; letter-spacing: -.02em; }
+.pinkink { fill: var(--pink); mix-blend-mode: multiply; } .blueink { fill: var(--blue); mix-blend-mode: multiply; }
+.press { margin: 14px 0; } #lift { min-height: 50px; padding: 0 22px; border: 0; background: var(--ink); color: #fff; font-weight: 600; cursor: pointer; } #lift[aria-pressed=true] { background: none; color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
+#dtext { max-width: 62ch; padding-bottom: 8px; }
+.pick { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 14px; margin: 12px 0 8px; } .pick label:last-child { grid-column: 1 / -1; }
+.pick label { display: grid; gap: 2px; font-size: 14px; color: var(--soft); }
+select { min-height: 44px; border: 0; border-bottom: 1px solid var(--ink); background: transparent; border-radius: 0; padding: 0; color: var(--ink); width: 100%; font-weight: 600; font-size: 16px; }
+.item { display: grid; grid-template-columns: 74px 1fr auto; gap: 4px 16px; align-items: center; width: 100%; text-align: left; background: none; border: 0; border-top: 1px solid var(--rule); padding: 11px 0; cursor: pointer; }
+.item svg { width: 74px; height: 50px; isolation: isolate; overflow: visible; }
+.item strong { font-weight: 600; line-height: 1.25; display: block; } .item small { display: block; font-size: 14px; line-height: 1.35; color: var(--soft); margin-top: 2px; }
+.item > b { font-family: Besley, Georgia, serif; font-size: 20px; font-weight: 800; text-align: right; }
+.item:hover strong { text-decoration: underline; text-underline-offset: 3px; } .item[aria-pressed=true] { box-shadow: 0 -4px var(--ink); border-top-color: var(--ink); }
+.small { font-size: 14px; color: var(--soft); margin-top: 10px; max-width: 80ch; }
+.months { border-top: 2px solid var(--ink); margin-top: 44px; padding-top: 16px; } .chart { margin-top: 14px; } #chart { display: block; width: 100%; height: 264px; }
+.read { display: grid; grid-template-columns: 1fr 2.4fr; gap: 8px 28px; border-top: 1px solid var(--rule); margin-top: 32px; padding-top: 16px; } .read p { max-width: 66ch; }
+footer { border-top: 2px solid var(--ink); margin-top: 44px; padding: 14px 0 46px; font-size: 14px; color: var(--soft); } footer p { max-width: 90ch; margin-bottom: 8px; }
+@media (max-width: 860px) { .front, .read { grid-template-columns: 1fr; } .plate { padding-right: 0; border-right: 0; } .index { margin-top: 34px; border-top: 2px solid var(--ink); } }
