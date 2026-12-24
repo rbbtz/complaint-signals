@@ -37,11 +37,17 @@
   <section class="months">
     <h2 id="dtitle"></h2>
     <div class="chart"><svg id="chart" role="img"></svg></div>
-    <p class="small">Each bar is a month. The darkest bars are the period shown. The middle gray bars are the same months a year earlier. <span id="cut"></span></p>
+    <p class="small">Each bar is a month. The darkest bars are the period shown. The middle gray bars are the months they are compared with. <span id="cut"></span></p>
   </section>
   <section class="read">
     <h2>How to read the ink</h2>
     <p>Pink is the change across all companies. Blue is the same change without the company that moved most. Printed over each other they turn dark. Where the pink shows alone, that part of the rise belongs to one company.</p>
+  </section>
+  <section class="read own">
+    <h2>Run it on your own tickets</h2>
+    <div><p>A support queue has the same problem. One noisy account can look like a trend, and a real trend can hide behind it. Choose a CSV with a date, a topic and a customer on each row. Six months is enough. It stays in your browser.</p>
+    <p class="press"><label class="btn">Choose your tickets<input type="file" id="tickets" accept=".csv,.tsv"></label> <button type="button" id="example">Try an example</button> <button type="button" id="reset" hidden>Go back to the federal data</button></p>
+    <p id="said" role="status"></p></div>
   </section>
   <footer>
     <p>Source: the <a href="https://www.consumerfinance.gov/data-research/consumer-complaints/">CFPB Consumer Complaint Database</a>. The CFPB publishes complaints after a company responds or after 15 days, so the newest weeks fill in later.</p>
@@ -51,6 +57,8 @@
 </main>
 <script src="data/complaints.js"></script>
 <script src="src/signals.js"></script>
+<script src="data/tickets.js"></script>
+<script src="src/tickets.js"></script>
 <script src="src/app.js"></script>
 </body>
 </html>

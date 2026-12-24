@@ -45,6 +45,18 @@ Mobile wallets, for September through November 2026 against the same months in 2
 | Shows how cases ended | A problem that ends without a fix is worse than its count suggests |
 | Goes back two years | In January 2025 about 42,000 complaints arrived in one category, so you can see what a flood does to the numbers |
 
+## Run it on your own tickets
+
+A support queue has the same problem. One noisy account can look like a trend, and a real trend can hide behind it.
+
+Choose a CSV with a date, a topic and a customer on each row. Six months is enough. The page runs the same test on your customers and says when a change is small enough to be chance.
+
+For a weekly alert that stays quiet unless something is rising across many customers:
+
+```
+node bin/complaint-signals.js tickets.csv --alert
+```
+
 ## How it works
 
 1. [`sql/1_load.sql`](sql/1_load.sql) reads the full public file and keeps money transfers, wallets and virtual currency. That leaves 140,549 complaints.
@@ -68,6 +80,7 @@ The page is printed like a newspaper with two inks. Pink is the change across ev
 
 - Complaints are what people chose to report. The CFPB does not verify them and they are not a sample of all customers.
 - The newest weeks fill in later, because complaints are published after a company responds or after 15 days.
+- The chance test treats each ticket as separate. One customer who writes ten times makes a change look more certain than it is, which is why it sits beside the test without that customer.
 - The database's categories are broad. "Other transaction problem" is one of the largest.
 
 ## How I would measure it
