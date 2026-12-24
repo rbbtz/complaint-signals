@@ -33,5 +33,6 @@ select { min-height: 44px; border: 0; border-bottom: 1px solid var(--ink); backg
 .small { font-size: 14px; color: var(--soft); margin-top: 10px; max-width: 80ch; }
 .months { border-top: 2px solid var(--ink); margin-top: 44px; padding-top: 16px; } .chart { margin-top: 14px; } #chart { display: block; width: 100%; height: 264px; }
 .read { display: grid; grid-template-columns: 1fr 2.4fr; gap: 8px 28px; border-top: 1px solid var(--rule); margin-top: 32px; padding-top: 16px; } .read p { max-width: 66ch; }
+.own .press { display: flex; flex-wrap: wrap; gap: 10px; } .own button, .btn { min-height: 50px; padding: 0 20px; border: 2px solid var(--ink); background: none; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; } .btn { background: var(--ink); color: #fff; position: relative; } .btn input { position: absolute; inset: 0; opacity: 0; width: 100%; cursor: pointer; } .btn:focus-within { outline: 3px solid var(--pink); outline-offset: 2px; } #said { font-weight: 600; }
 footer { border-top: 2px solid var(--ink); margin-top: 44px; padding: 14px 0 46px; font-size: 14px; color: var(--soft); } footer p { max-width: 90ch; margin-bottom: 8px; }
 @media (max-width: 860px) { .front, .read { grid-template-columns: 1fr; } .plate { padding-right: 0; border-right: 0; } .index { margin-top: 34px; border-top: 2px solid var(--ink); } }
