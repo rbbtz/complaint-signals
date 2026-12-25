@@ -4,7 +4,7 @@
 
 **[Open the live demo](https://rbbtz.github.io/complaint-signals/)**
 
-![A large pink wedge rising 52 percent with a thin dark wedge of 2 percent under it, beside every other problem](docs/screenshot.png)
+![A large coral wedge rising 52 percent with a thin dark wedge of 2 percent under it, beside every other problem](docs/screenshot.png)
 
 The data is real. It comes from the [CFPB Consumer Complaint Database](https://www.consumerfinance.gov/data-research/consumer-complaints/).
 
@@ -74,7 +74,9 @@ A rise counts as shared when at least half of the growth rate survives without t
 
 ## Why it looks this way
 
-The page is printed like a newspaper with two inks. Pink is the change across every company. Blue is the change without the company that moved most. Where they overlap they turn dark, so pink standing alone is the part of the rise that belongs to one company. A button takes that company out and the wedge falls.
+The page is printed like a newspaper with two inks. Coral is the change across every company. Green is the change without the company that moved most. Where they overlap they turn dark, so coral standing alone is the part of the rise that belongs to one company. A button takes that company out and the wedge falls.
+
+The colors come from one set in _A Dictionary of Color Combinations_, which Sanzo Wada began in the 1930s. Every project of mine uses the same set.
 
 ## Limits
 

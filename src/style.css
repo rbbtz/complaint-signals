@@ -1,6 +1,6 @@
 /* A newspaper printed with two inks. Where pink and blue overlap they make the dark one,
    so a rise that belongs to one company shows up as pink with nothing under it. */
-:root { --paper: #eceeed; --ink: #16104a; --soft: #56537a; --pink: #e6007e; --blue: #00a0dc; --rule: #c3c5d2; color-scheme: light; }
+:root { --paper: #f5ecc2; --ink: #253122; --soft: #55604f; --pink: #f48067; --blue: #437742; --rule: #ddd09a; color-scheme: light; }
 * { box-sizing: border-box; min-width: 0; }
 body { margin: 0; background: var(--paper); color: var(--ink); font: 400 17px/1.5 "Libre Franklin", system-ui, sans-serif; overflow-x: clip; }
 h1, h2, p { margin: 0; }

@@ -50,12 +50,12 @@
     const gap = 78, faded = amount > 0.5;
     if (!faded && Math.abs(yA - yR) < gap) { const mid = (yA + yR) / 2, up = s.all >= rest ? 1 : -1; yA = mid - (up * gap) / 2; yR = mid + (up * gap) / 2; }
     const lo = Math.min(yA, yR), hi = Math.max(yA, yR), shift = lo < 44 ? 44 - lo : hi > h - 34 ? h - 34 - hi : 0; yA += shift; yR += shift;
-    const tag = (v, yy, a, b, colour) => `<text class="big" x="${x1 + 16}" y="${yy}" style="fill:${colour}">${percent(v)}</text><text x="${x1 + 16}" y="${yy + 20}">${a}</text><text x="${x1 + 16}" y="${yy + 38}" style="fill:#56537a">${b}</text>`;
+    const tag = (v, yy, a, b, colour) => `<text class="big" x="${x1 + 16}" y="${yy}" style="fill:${colour}">${percent(v)}</text><text x="${x1 + 16}" y="${yy + 20}">${a}</text><text x="${x1 + 16}" y="${yy + 38}" style="fill:#55604f">${b}</text>`;
     svg.innerHTML = tri(shown, 'pinkink') + tri(rest, 'blueink')
-      + `<line x1="0" x2="${x1}" y1="${base}" y2="${base}" stroke="#16104a" stroke-width="2"/>`
+      + `<line x1="0" x2="${x1}" y1="${base}" y2="${base}" stroke="#253122" stroke-width="2"/>`
       + `<text x="0" y="${base + (low < 0 && top <= 0.05 ? -12 : 24)}">${num(faded ? s.then - s.topThen : s.then)} ${back()}</text>`
-      + (faded ? '' : tag(s.all, yA, mine ? 'All customers' : 'All companies', `${num(s.now)} ${thing()}`, '#c8006c'))
-      + tag(rest, yR, 'Without one', `${num(s.now - s.topNow)} ${thing()}`, faded ? '#16104a' : '#00719c');
+      + (faded ? '' : tag(s.all, yA, mine ? 'All customers' : 'All companies', `${num(s.now)} ${thing()}`, '#a63a22'))
+      + tag(rest, yR, 'Without one', `${num(s.now - s.topNow)} ${thing()}`, faded ? '#253122' : '#437742');
     svg.setAttribute('aria-label', `All ${many()} went from ${num(s.then)} to ${num(s.now)}, ${percent(s.all)}. Without the ${one()} that moved most, ${num(s.then - s.topThen)} to ${num(s.now - s.topNow)}, ${percent(rest)}.`);
   }
   function setLift(on, quick) {
@@ -76,7 +76,7 @@
     if (!list.some((s) => s.issue === issue) && list.length) issue = list[0].issue;
     const vals = list.flatMap((s) => [s.all, s.rest ?? 0]), hi = Math.max(0.1, ...vals), lo = Math.min(0, ...vals);
     const y = (v) => 2 + ((hi - v) / (hi - lo)) * 46;
-    const mini = (s) => `<svg viewBox="0 0 74 50" aria-hidden="true"><path class="pinkink" d="M0 ${y(0)}L74 ${y(s.all)}V${y(0)}Z"/><path class="blueink" d="M0 ${y(0)}L74 ${y(s.rest ?? 0)}V${y(0)}Z"/><path d="M0 ${y(0)}H74" stroke="#16104a"/></svg>`;
+    const mini = (s) => `<svg viewBox="0 0 74 50" aria-hidden="true"><path class="pinkink" d="M0 ${y(0)}L74 ${y(s.all)}V${y(0)}Z"/><path class="blueink" d="M0 ${y(0)}L74 ${y(s.rest ?? 0)}V${y(0)}Z"/><path d="M0 ${y(0)}H74" stroke="#253122"/></svg>`;
     $('hidden').textContent = '';
     $('rows').innerHTML = list.map((s) => {
       const o = outcome[`${s.product}|${s.issue}`];
@@ -108,10 +108,10 @@
     const cap = sorted[0] > sorted[2] * 3 ? sorted[2] * 1.15 : sorted[0]; // one flood month should not flatten the rest
     const step = w / all.length, i0 = all.findIndex((p) => p[0] === month);
     let labels = 0;
-    let out = `<line x1="0" x2="${w}" y1="${base}" y2="${base}" stroke="#16104a" stroke-width="2"/>`;
+    let out = `<line x1="0" x2="${w}" y1="${base}" y2="${base}" stroke="#253122" stroke-width="2"/>`;
     all.forEach(([k, n], i) => {
       const tall = Math.min(1, n / cap) * (base - topY), on = i <= i0 && i > i0 - 3, was = i <= i0 - (data.lag || 12) && i > i0 - (data.lag || 12) - 3;
-      out += `<rect x="${i * step + 1}" y="${base - tall}" width="${Math.max(1, step - 3)}" height="${tall}" fill="${on ? '#16104a' : was ? '#8c8aa8' : '#cfd1da'}"><title>${label(k)}: ${num(n)}</title></rect>`;
+      out += `<rect x="${i * step + 1}" y="${base - tall}" width="${Math.max(1, step - 3)}" height="${tall}" fill="${on ? '#253122' : was ? '#a9b19c' : '#ddd09a'}"><title>${label(k)}: ${num(n)}</title></rect>`;
       if (n > cap) { const right = i > all.length / 2; out += `<text x="${right ? i * step - 4 : (i + 1) * step + 2 + (all[i + 1] && all[i + 1][1] > cap ? step : 0)}" y="${topY + 6 + 18 * labels++}" text-anchor="${right ? 'end' : 'start'}">${label(k).slice(0, 3)} ${k.slice(0, 4)}: ${num(n)}</text>`; }
       if (k.endsWith('-01')) out += `<text x="${i * step + 1}" y="${base + 20}">${k.slice(0, 4)}</text>`;
     });
